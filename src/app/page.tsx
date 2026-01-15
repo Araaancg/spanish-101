@@ -1,101 +1,244 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import React, { useState, useEffect } from 'react';
+import './App.css';
+import './Card.css';
+import wordsData from '@/app/data/words.json';
+
+interface Word {
+  word: string;
+  article: string;
+  translation?: string;
+}
+
+interface Score {
+  correct: number;
+  total: number;
+}
+
+type SwipeDirection = 'left' | 'right' | null;
+type Feedback = 'correct' | 'incorrect' | null;
+
+function App() {
+  const [words, setWords] = useState<Word[]>([]);
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [score, setScore] = useState<Score>({ correct: 0, total: 0 });
+  const [swipeDirection, setSwipeDirection] = useState<SwipeDirection>(null);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [dragOffset, setDragOffset] = useState<number>(0);
+  const [startX, setStartX] = useState<number>(0);
+  const [feedback, setFeedback] = useState<Feedback>(null);
+  const [isAnimating, setIsAnimating] = useState<boolean>(false);
+  const [isFlipped, setIsFlipped] = useState<boolean>(false);
+
+  useEffect(() => {
+    shuffleWords();
+  }, []);
+
+  const shuffleWords = () => {
+    const shuffled = [...wordsData].sort(() => Math.random() - 0.5);
+    setWords(shuffled);
+    setCurrentIndex(0);
+    setScore({ correct: 0, total: 0 });
+    setDragOffset(0);
+    setSwipeDirection(null);
+    setFeedback(null);
+    setIsFlipped(false);
+  };
+
+  const handleDragStart = (clientX: number): void => {
+    if (isAnimating || currentIndex >= words.length) return;
+    setIsDragging(true);
+    setStartX(clientX);
+  };
+
+  const handleDragMove = (clientX: number): void => {
+    if (!isDragging) return;
+    
+    const diff = clientX - startX;
+    setDragOffset(diff);
+
+    if (diff < -50) {
+      setSwipeDirection('left');
+    } else if (diff > 50) {
+      setSwipeDirection('right');
+    } else {
+      setSwipeDirection(null);
+    }
+  };
+
+  const handleDragEnd = (): void => {
+    if (!isDragging) return;
+    setIsDragging(false);
+
+    const diff = Math.abs(dragOffset);
+    
+    // If barely moved, treat as a click/tap to flip
+    if (diff < 10) {
+      setIsFlipped(prev => !prev);
+      setDragOffset(0);
+      setSwipeDirection(null);
+      return;
+    }
+
+    // Otherwise handle as swipe
+    if (diff > 100) {
+      const direction = dragOffset < 0 ? 'left' : 'right';
+      handleSwipe(direction);
+    } else {
+      setDragOffset(0);
+      setSwipeDirection(null);
+    }
+  };
+
+  const handleSwipe = (direction: 'left' | 'right'): void => {
+    if (currentIndex >= words.length || isAnimating) return;
+
+    setIsAnimating(true);
+    const currentWord = words[currentIndex];
+    const isMasculine = currentWord.article === 'el' || currentWord.article === 'los';
+    const isFeminine = currentWord.article === 'la' || currentWord.article === 'las';
+    
+    const isCorrect = 
+      (direction === 'left' && isMasculine) || 
+      (direction === 'right' && isFeminine);
+
+    setScore(prev => ({
+      correct: prev.correct + (isCorrect ? 1 : 0),
+      total: prev.total + 1
+    }));
+
+    setFeedback(isCorrect ? 'correct' : 'incorrect');
+
+    setTimeout(() => {
+      setCurrentIndex(prev => prev + 1);
+      setDragOffset(0);
+      setSwipeDirection(null);
+      setFeedback(null);
+      setIsAnimating(false);
+      setIsFlipped(false);
+    }, 600);
+  };
+
+  const handleKeyPress = (e: KeyboardEvent): void => {
+    if (e.key === 'ArrowLeft') {
+      setDragOffset(-500);
+      handleSwipe('left');
+    } else if (e.key === 'ArrowRight') {
+      setDragOffset(500);
+      handleSwipe('right');
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyPress);
+    return () => window.removeEventListener('keydown', handleKeyPress);
+  }, [currentIndex, words, isAnimating]);
+
+  const isGameOver = currentIndex >= words.length && words.length > 0;
+  const currentWord = words[currentIndex];
+  const percentage = score.total > 0 ? Math.round((score.correct / score.total) * 100) : 0;
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="app">
+      <div className="container">
+        <header className="header">
+          <h1>Spanish Articles</h1>
+          <div className="score">
+            <span className="score-label">Score:</span>
+            <span className="score-value">{score.correct} / {score.total}</span>
+          </div>
+        </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        {!isGameOver ? (
+          <>
+            <div className="instructions">
+              <div className="instruction-item masculine">
+                <span className="arrow">←</span>
+                <div>
+                  <strong>Masculine</strong>
+                  <span className="articles">el / los</span>
+                </div>
+              </div>
+              <div className="instruction-item feminine">
+                <span className="arrow">→</span>
+                <div>
+                  <strong>Feminine</strong>
+                  <span className="articles">la / las</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="card-container">
+              {currentWord && (
+                <div
+                  className={`card ${swipeDirection ? `swiping-${swipeDirection}` : ''} ${
+                    isAnimating ? 'animating' : ''
+                  } ${isFlipped ? 'flipped' : ''}`}
+                  style={{
+                    transform: `translateX(${dragOffset}px) rotate(${dragOffset / 20}deg)`,
+                  }}
+                  onMouseDown={(e) => handleDragStart(e.clientX)}
+                  onMouseMove={(e) => handleDragMove(e.clientX)}
+                  onMouseUp={handleDragEnd}
+                  onMouseLeave={handleDragEnd}
+                  onTouchStart={(e) => {
+                    e.preventDefault();
+                    handleDragStart(e.touches[0].clientX);
+                  }}
+                  onTouchMove={(e) => {
+                    e.preventDefault();
+                    handleDragMove(e.touches[0].clientX);
+                  }}
+                  onTouchEnd={(e) => {
+                    e.preventDefault();
+                    handleDragEnd();
+                  }}
+                >
+                  <div className="card-inner">
+                    <div className="card-front">
+                      <div className="card-content">
+                        <h2 className="word">{currentWord.word}</h2>
+                        {swipeDirection && (
+                          <span className="hint">
+                            {swipeDirection === 'left' ? 'MASCULINE' : 'FEMININE'}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="card-back">
+                      <div className="card-content">
+                        <h2 className="word">{currentWord.translation}</h2>
+                        <p className="translation-label">Translation</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {feedback && (
+              <div className={`feedback ${feedback}`}>
+                {feedback === 'correct' ? '✓' : '✗'}
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="game-over">
+            <h2>Game Complete!</h2>
+            <div className="final-score">
+              <div className="score-number">{score.correct} / {score.total}</div>
+              <div className="percentage">{percentage}%</div>
+            </div>
+          </div>
+        )}
+
+        <button className="reset-button" onClick={shuffleWords}>
+          {isGameOver ? 'Play Again' : 'Reset Game'}
+        </button>
+      </div>
     </div>
   );
 }
+
+export default App;
