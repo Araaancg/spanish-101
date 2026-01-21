@@ -4,6 +4,7 @@ import React from 'react';
 import Button from '../button/Button';
 import Modal from '../modal/Modal';
 import './menu.css';
+import { IWord } from '@/interfaces';
 
 interface IMenu {
   isOpen: boolean;
@@ -13,7 +14,7 @@ interface IMenu {
   onToggleCategory: (category: string) => void;
   onApply: () => void;
   totalWords: number;
-  wordsData: any[];
+  wordsData: IWord[];
   menuRef: React.RefObject<HTMLDivElement | null>;
 }
 
