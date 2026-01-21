@@ -1,0 +1,74 @@
+.instructions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.instruction-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 15px;
+  color: white;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.instruction-item:hover {
+  transform: translateY(-2px);
+}
+
+.instruction-item.masculine {
+  background: linear-gradient(135deg, #667eea 0%, #4a5fd6 100%);
+}
+
+.instruction-item.feminine {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.instruction-item .arrow {
+  font-size: 1.5rem;
+}
+
+.instruction-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.instruction-item strong {
+  font-size: 1rem;
+}
+
+.instruction-item .articles {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.card-container {
+  position: relative;
+  height: 400px;
+  perspective: 1000px;
+  touch-action: none;
+}
+
+@media (max-width: 600px) {
+  .instructions {
+    gap: 10px;
+  }
+
+  .instruction-item {
+    padding: 15px;
+    font-size: 0.875rem;
+  }
+
+  .instruction-item .arrow {
+    font-size: 1.25rem;
+  }
+
+  .card-container {
+    height: 350px;
+  }
+}

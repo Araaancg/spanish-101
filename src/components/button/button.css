@@ -1,0 +1,183 @@
+.button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+/* Sizes */
+.button.lg {
+  padding: 16px 40px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.button.sm {
+  padding: 12px 30px;
+  font-size: 0.9rem;
+}
+
+.button.xs {
+  padding: 8px 20px;
+  font-size: 0.85rem;
+}
+
+/* Width */
+.button.w-full {
+  width: 100%;
+}
+
+.button.w-fit {
+  width: fit-content;
+}
+
+/* Alignment */
+.button.justify-center {
+  justify-content: center;
+}
+
+.button.justify-between {
+  justify-content: space-between;
+}
+
+/* Primary Variant */
+.button.primary {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+}
+
+.button.primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Variant */
+.button.secondary {
+  background: transparent;
+  border: 2px solid;
+}
+
+.button.secondary:hover {
+  transform: translateY(-2px);
+}
+
+.button.secondary:active {
+  transform: translateY(0);
+}
+
+/* No Color Variant */
+.button.no-color {
+  background: transparent;
+  box-shadow: none;
+}
+
+.button.no-color:hover {
+  opacity: 0.8;
+}
+
+/* Colors - Primary */
+.button.primary.green {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.button.primary.yellow {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.button.primary.black {
+  background: #2d3748;
+  color: white;
+}
+
+.button.primary.red {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+  color: white;
+}
+
+.button.primary.lightBlue {
+  background: linear-gradient(135deg, #667eea 0%, #4a5fd6 100%);
+  color: white;
+}
+
+.button.primary.darkBlue {
+  background: linear-gradient(135deg, #4a5fd6 0%, #3742fa 100%);
+  color: white;
+}
+
+.button.primary.white {
+  background: white;
+  color: #667eea;
+}
+
+/* Colors - Secondary */
+.button.secondary.green {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.button.secondary.yellow {
+  border-color: #f093fb;
+  color: #f093fb;
+}
+
+.button.secondary.black {
+  border-color: #2d3748;
+  color: #2d3748;
+}
+
+.button.secondary.red {
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+}
+
+.button.secondary.lightBlue {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.button.secondary.darkBlue {
+  border-color: #3742fa;
+  color: #3742fa;
+}
+
+.button.secondary.white {
+  border-color: white;
+  color: white;
+}
+
+/* Disabled state */
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .button.lg {
+    padding: 14px 30px;
+    font-size: 0.95rem;
+  }
+
+  .button.sm {
+    padding: 10px 24px;
+    font-size: 0.85rem;
+  }
+
+  .button.xs {
+    padding: 6px 16px;
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,908 @@
+[
+  {
+    "word": "médico",
+    "article": "el",
+    "translation": "doctor",
+    "category": "jobs"
+  },
+  {
+    "word": "recepcionista",
+    "article": "el",
+    "translation": "receptionist",
+    "category": "jobs"
+  },
+  {
+    "word": "camarero",
+    "article": "el",
+    "translation": "waiter",
+    "category": "jobs"
+  },
+  {
+    "word": "cocinero",
+    "article": "el",
+    "translation": "cook",
+    "category": "jobs"
+  },
+  {
+    "word": "abogado",
+    "article": "el",
+    "translation": "lawyer",
+    "category": "jobs"
+  },
+  {
+    "word": "ingeniero",
+    "article": "el",
+    "translation": "engineer",
+    "category": "jobs"
+  },
+  {
+    "word": "enfermero",
+    "article": "el",
+    "translation": "nurse",
+    "category": "jobs"
+  },
+  {
+    "word": "profesor",
+    "article": "el",
+    "translation": "teacher",
+    "category": "jobs"
+  },
+  {
+    "word": "taxista",
+    "article": "el",
+    "translation": "taxi driver",
+    "category": "jobs"
+  },
+  {
+    "word": "dependiente",
+    "article": "el",
+    "translation": "shop assistant",
+    "category": "jobs"
+  },
+  {
+    "word": "conductor",
+    "article": "el",
+    "translation": "driver",
+    "category": "jobs"
+  },
+  {
+    "word": "panadera",
+    "article": "la",
+    "translation": "baker",
+    "category": "jobs"
+  },
+  {
+    "word": "empresario",
+    "article": "el",
+    "translation": "businessman",
+    "category": "jobs"
+  },
+  {
+    "word": "psicólogo",
+    "article": "el",
+    "translation": "psychologist",
+    "category": "jobs"
+  },
+  {
+    "word": "fisioterapeuta",
+    "article": "el",
+    "translation": "physiotherapist",
+    "category": "jobs"
+  },
+  {
+    "word": "actriz",
+    "article": "la",
+    "translation": "actress",
+    "category": "jobs"
+  },
+  {
+    "word": "director",
+    "article": "el",
+    "translation": "director",
+    "category": "jobs"
+  },
+  {
+    "word": "hostelera",
+    "article": "la",
+    "translation": "hotelier",
+    "category": "jobs"
+  },
+  {
+    "word": "arquitecto",
+    "article": "el",
+    "translation": "architect",
+    "category": "jobs"
+  },
+  {
+    "word": "policía",
+    "article": "el",
+    "translation": "police officer",
+    "category": "jobs"
+  },
+  {
+    "word": "bombero",
+    "article": "el",
+    "translation": "firefighter",
+    "category": "jobs"
+  },
+  {
+    "word": "artista",
+    "article": "el",
+    "translation": "artist",
+    "category": "jobs"
+  },
+  {
+    "word": "casa",
+    "article": "la",
+    "translation": "house",
+    "category": "home"
+  },
+  {
+    "word": "jardín",
+    "article": "el",
+    "translation": "garden",
+    "category": "home"
+  },
+  {
+    "word": "piscina",
+    "article": "la",
+    "translation": "pool",
+    "category": "home"
+  },
+  {
+    "word": "patio",
+    "article": "el",
+    "translation": "patio",
+    "category": "home"
+  },
+  {
+    "word": "chalé",
+    "article": "el",
+    "translation": "villa",
+    "category": "home"
+  },
+  {
+    "word": "baño",
+    "article": "el",
+    "translation": "bathroom",
+    "category": "home"
+  },
+  {
+    "word": "dormitorio",
+    "article": "el",
+    "translation": "bedroom",
+    "category": "home"
+  },
+  {
+    "word": "garaje",
+    "article": "el",
+    "translation": "garage",
+    "category": "home"
+  },
+  {
+    "word": "ascensor",
+    "article": "el",
+    "translation": "elevator",
+    "category": "home"
+  },
+  {
+    "word": "salón",
+    "article": "el",
+    "translation": "living room",
+    "category": "home"
+  },
+  {
+    "word": "cocina",
+    "article": "la",
+    "translation": "kitchen",
+    "category": "home"
+  },
+  {
+    "word": "balcón",
+    "article": "el",
+    "translation": "balcony",
+    "category": "home"
+  },
+  {
+    "word": "terraza",
+    "article": "la",
+    "translation": "terrace",
+    "category": "home"
+  },
+  {
+    "word": "pasillo",
+    "article": "el",
+    "translation": "hallway",
+    "category": "home"
+  },
+  {
+    "word": "escalera",
+    "article": "la",
+    "translation": "stairs",
+    "category": "home"
+  },
+  {
+    "word": "sótano",
+    "article": "el",
+    "translation": "basement",
+    "category": "home"
+  },
+  {
+    "word": "ático",
+    "article": "el",
+    "translation": "attic",
+    "category": "home"
+  },
+  {
+    "word": "puerta",
+    "article": "la",
+    "translation": "door",
+    "category": "home"
+  },
+  {
+    "word": "ventana",
+    "article": "la",
+    "translation": "window",
+    "category": "home"
+  },
+  {
+    "word": "techo",
+    "article": "el",
+    "translation": "ceiling",
+    "category": "home"
+  },
+  {
+    "word": "suelo",
+    "article": "el",
+    "translation": "floor",
+    "category": "home"
+  },
+  {
+    "word": "armario",
+    "article": "el",
+    "translation": "wardrobe",
+    "category": "furniture"
+  },
+  {
+    "word": "silla",
+    "article": "la",
+    "translation": "chair",
+    "category": "furniture"
+  },
+  {
+    "word": "mesa",
+    "article": "la",
+    "translation": "table",
+    "category": "furniture"
+  },
+  {
+    "word": "sofá",
+    "article": "el",
+    "translation": "sofa",
+    "category": "furniture"
+  },
+  {
+    "word": "cama",
+    "article": "la",
+    "translation": "bed",
+    "category": "furniture"
+  },
+  {
+    "word": "mesilla",
+    "article": "la",
+    "translation": "nightstand",
+    "category": "furniture"
+  },
+  {
+    "word": "cómoda",
+    "article": "la",
+    "translation": "dresser",
+    "category": "furniture"
+  },
+  {
+    "word": "estantería",
+    "article": "la",
+    "translation": "bookshelf",
+    "category": "furniture"
+  },
+  {
+    "word": "balda",
+    "article": "la",
+    "translation": "shelf",
+    "category": "furniture"
+  },
+  {
+    "word": "escritorio",
+    "article": "el",
+    "translation": "desk",
+    "category": "furniture"
+  },
+  {
+    "word": "sillón",
+    "article": "el",
+    "translation": "armchair",
+    "category": "furniture"
+  },
+  {
+    "word": "alfombra",
+    "article": "la",
+    "translation": "rug",
+    "category": "furniture"
+  },
+  {
+    "word": "cortina",
+    "article": "la",
+    "translation": "curtain",
+    "category": "furniture"
+  },
+  {
+    "word": "espejo",
+    "article": "el",
+    "translation": "mirror",
+    "category": "furniture"
+  },
+  {
+    "word": "perchero",
+    "article": "el",
+    "translation": "coat rack",
+    "category": "furniture"
+  },
+  {
+    "word": "cajón",
+    "article": "el",
+    "translation": "drawer",
+    "category": "furniture"
+  },
+  {
+    "word": "cojín",
+    "article": "el",
+    "translation": "cushion",
+    "category": "furniture"
+  },
+  {
+    "word": "manta",
+    "article": "la",
+    "translation": "blanket",
+    "category": "furniture"
+  },
+  {
+    "word": "almohada",
+    "article": "la",
+    "translation": "pillow",
+    "category": "furniture"
+  },
+  {
+    "word": "lámpara",
+    "article": "la",
+    "translation": "lamp",
+    "category": "furniture"
+  },
+  {
+    "word": "microondas",
+    "article": "el",
+    "translation": "microwave",
+    "category": "appliances"
+  },
+  {
+    "word": "nevera",
+    "article": "la",
+    "translation": "refrigerator",
+    "category": "appliances"
+  },
+  {
+    "word": "calefacción",
+    "article": "la",
+    "translation": "heating",
+    "category": "appliances"
+  },
+  {
+    "word": "radiador",
+    "article": "el",
+    "translation": "radiator",
+    "category": "appliances"
+  },
+  {
+    "word": "lavadora",
+    "article": "la",
+    "translation": "washing machine",
+    "category": "appliances"
+  },
+  {
+    "word": "aire acondicionado",
+    "article": "el",
+    "translation": "air conditioning",
+    "category": "appliances"
+  },
+  {
+    "word": "televisión",
+    "article": "la",
+    "translation": "television",
+    "category": "appliances"
+  },
+  {
+    "word": "lavavajillas",
+    "article": "el",
+    "translation": "dishwasher",
+    "category": "appliances"
+  },
+  {
+    "word": "horno",
+    "article": "el",
+    "translation": "oven",
+    "category": "appliances"
+  },
+  {
+    "word": "congelador",
+    "article": "el",
+    "translation": "freezer",
+    "category": "appliances"
+  },
+  {
+    "word": "calentador",
+    "article": "el",
+    "translation": "water heater",
+    "category": "appliances"
+  },
+  {
+    "word": "grifo",
+    "article": "el",
+    "translation": "faucet",
+    "category": "appliances"
+  },
+  {
+    "word": "chimenea",
+    "article": "la",
+    "translation": "fireplace",
+    "category": "appliances"
+  },
+  {
+    "word": "ducha",
+    "article": "la",
+    "translation": "shower",
+    "category": "appliances"
+  },
+  {
+    "word": "váter",
+    "article": "el",
+    "translation": "toilet",
+    "category": "appliances"
+  },
+  {
+    "word": "toallero",
+    "article": "el",
+    "translation": "towel rack",
+    "category": "appliances"
+  },
+  {
+    "word": "secadora",
+    "article": "la",
+    "translation": "dryer",
+    "category": "appliances"
+  },
+  {
+    "word": "plancha",
+    "article": "la",
+    "translation": "iron",
+    "category": "appliances"
+  },
+  {
+    "word": "aspiradora",
+    "article": "la",
+    "translation": "vacuum cleaner",
+    "category": "appliances"
+  },
+  {
+    "word": "ventilador",
+    "article": "el",
+    "translation": "fan",
+    "category": "appliances"
+  },
+  {
+    "word": "pila",
+    "article": "la",
+    "translation": "sink",
+    "category": "appliances"
+  },
+  {
+    "word": "lavabo",
+    "article": "el",
+    "translation": "washbasin",
+    "category": "appliances"
+  },
+  {
+    "word": "restaurante",
+    "article": "el",
+    "translation": "restaurant",
+    "category": "places"
+  },
+  {
+    "word": "cafetería",
+    "article": "la",
+    "translation": "cafe",
+    "category": "places"
+  },
+  {
+    "word": "peluquería",
+    "article": "la",
+    "translation": "hair salon",
+    "category": "places"
+  },
+  {
+    "word": "escuela",
+    "article": "la",
+    "translation": "school",
+    "category": "places"
+  },
+  {
+    "word": "colegio",
+    "article": "el",
+    "translation": "school",
+    "category": "places"
+  },
+  {
+    "word": "farmacia",
+    "article": "la",
+    "translation": "pharmacy",
+    "category": "places"
+  },
+  {
+    "word": "gimnasio",
+    "article": "el",
+    "translation": "gym",
+    "category": "places"
+  },
+  {
+    "word": "universidad",
+    "article": "la",
+    "translation": "university",
+    "category": "places"
+  },
+  {
+    "word": "biblioteca",
+    "article": "la",
+    "translation": "library",
+    "category": "places"
+  },
+  {
+    "word": "hospital",
+    "article": "el",
+    "translation": "hospital",
+    "category": "places"
+  },
+  {
+    "word": "hotel",
+    "article": "el",
+    "translation": "hotel",
+    "category": "places"
+  },
+  {
+    "word": "discoteca",
+    "article": "la",
+    "translation": "nightclub",
+    "category": "places"
+  },
+  {
+    "word": "hostal",
+    "article": "el",
+    "translation": "hostel",
+    "category": "places"
+  },
+  {
+    "word": "centro comercial",
+    "article": "el",
+    "translation": "shopping center",
+    "category": "places"
+  },
+  {
+    "word": "centro de salud",
+    "article": "el",
+    "translation": "health center",
+    "category": "places"
+  },
+  {
+    "word": "parada de bus",
+    "article": "la",
+    "translation": "bus stop",
+    "category": "places"
+  },
+  {
+    "word": "museo",
+    "article": "el",
+    "translation": "museum",
+    "category": "places"
+  },
+  {
+    "word": "iglesia",
+    "article": "la",
+    "translation": "church",
+    "category": "places"
+  },
+  {
+    "word": "plaza",
+    "article": "la",
+    "translation": "square",
+    "category": "places"
+  },
+  {
+    "word": "parque",
+    "article": "el",
+    "translation": "park",
+    "category": "places"
+  },
+  {
+    "word": "mirador",
+    "article": "el",
+    "translation": "viewpoint",
+    "category": "places"
+  },
+  {
+    "word": "aparcamiento",
+    "article": "el",
+    "translation": "parking lot",
+    "category": "places"
+  },
+  {
+    "word": "cine",
+    "article": "el",
+    "translation": "cinema",
+    "category": "places"
+  },
+  {
+    "word": "supermercado",
+    "article": "el",
+    "translation": "supermarket",
+    "category": "places"
+  },
+  {
+    "word": "banco",
+    "article": "el",
+    "translation": "bank",
+    "category": "places"
+  },
+  {
+    "word": "viaje",
+    "article": "el",
+    "translation": "trip",
+    "category": "time"
+  },
+  {
+    "word": "día",
+    "article": "el",
+    "translation": "day",
+    "category": "time"
+  },
+  {
+    "word": "mes",
+    "article": "el",
+    "translation": "month",
+    "category": "time"
+  },
+  {
+    "word": "año",
+    "article": "el",
+    "translation": "year",
+    "category": "time"
+  },
+  {
+    "word": "semana",
+    "article": "la",
+    "translation": "week",
+    "category": "time"
+  },
+  {
+    "word": "hora",
+    "article": "la",
+    "translation": "hour",
+    "category": "time"
+  },
+  {
+    "word": "minuto",
+    "article": "el",
+    "translation": "minute",
+    "category": "time"
+  },
+  {
+    "word": "segundo",
+    "article": "el",
+    "translation": "second",
+    "category": "time"
+  },
+  {
+    "word": "mañana",
+    "article": "la",
+    "translation": "morning",
+    "category": "time"
+  },
+  {
+    "word": "tarde",
+    "article": "la",
+    "translation": "afternoon",
+    "category": "time"
+  },
+  {
+    "word": "noche",
+    "article": "la",
+    "translation": "night",
+    "category": "time"
+  },
+  {
+    "word": "mediodía",
+    "article": "el",
+    "translation": "noon",
+    "category": "time"
+  },
+  {
+    "word": "medianoche",
+    "article": "la",
+    "translation": "midnight",
+    "category": "time"
+  },
+  {
+    "word": "lunes",
+    "article": "el",
+    "translation": "Monday",
+    "category": "time"
+  },
+  {
+    "word": "martes",
+    "article": "el",
+    "translation": "Tuesday",
+    "category": "time"
+  },
+  {
+    "word": "miércoles",
+    "article": "el",
+    "translation": "Wednesday",
+    "category": "time"
+  },
+  {
+    "word": "jueves",
+    "article": "el",
+    "translation": "Thursday",
+    "category": "time"
+  },
+  {
+    "word": "viernes",
+    "article": "el",
+    "translation": "Friday",
+    "category": "time"
+  },
+  {
+    "word": "sábado",
+    "article": "el",
+    "translation": "Saturday",
+    "category": "time"
+  },
+  {
+    "word": "domingo",
+    "article": "el",
+    "translation": "Sunday",
+    "category": "time"
+  },
+  {
+    "word": "foto",
+    "article": "la",
+    "translation": "photo",
+    "category": "objects"
+  },
+  {
+    "word": "idioma",
+    "article": "el",
+    "translation": "language",
+    "category": "objects"
+  },
+  {
+    "word": "reloj",
+    "article": "el",
+    "translation": "watch",
+    "category": "objects"
+  },
+  {
+    "word": "problema",
+    "article": "el",
+    "translation": "problem",
+    "category": "objects"
+  },
+  {
+    "word": "fuente",
+    "article": "la",
+    "translation": "fountain",
+    "category": "objects"
+  },
+  {
+    "word": "calle",
+    "article": "la",
+    "translation": "street",
+    "category": "objects"
+  },
+  {
+    "word": "nacionalidad",
+    "article": "la",
+    "translation": "nationality",
+    "category": "objects"
+  },
+  {
+    "word": "móvil",
+    "article": "el",
+    "translation": "mobile phone",
+    "category": "objects"
+  },
+  {
+    "word": "mantel",
+    "article": "el",
+    "translation": "tablecloth",
+    "category": "objects"
+  },
+  {
+    "word": "zumo",
+    "article": "el",
+    "translation": "juice",
+    "category": "objects"
+  },
+  {
+    "word": "libro",
+    "article": "el",
+    "translation": "book",
+    "category": "objects"
+  },
+  {
+    "word": "cuaderno",
+    "article": "el",
+    "translation": "notebook",
+    "category": "objects"
+  },
+  {
+    "word": "bolígrafo",
+    "article": "el",
+    "translation": "pen",
+    "category": "objects"
+  },
+  {
+    "word": "lápiz",
+    "article": "el",
+    "translation": "pencil",
+    "category": "objects"
+  },
+  {
+    "word": "mochila",
+    "article": "la",
+    "translation": "backpack",
+    "category": "objects"
+  },
+  {
+    "word": "botella",
+    "article": "la",
+    "translation": "bottle",
+    "category": "objects"
+  },
+  {
+    "word": "vaso",
+    "article": "el",
+    "translation": "glass",
+    "category": "objects"
+  },
+  {
+    "word": "plato",
+    "article": "el",
+    "translation": "plate",
+    "category": "objects"
+  },
+  {
+    "word": "cuchara",
+    "article": "la",
+    "translation": "spoon",
+    "category": "objects"
+  },
+  {
+    "word": "tenedor",
+    "article": "el",
+    "translation": "fork",
+    "category": "objects"
+  },
+  {
+    "word": "cuchillo",
+    "article": "el",
+    "translation": "knife",
+    "category": "objects"
+  }
+]

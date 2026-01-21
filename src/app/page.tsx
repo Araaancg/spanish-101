@@ -1,42 +1,57 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import './App.css';
-import './Card.css';
-import wordsData from '@/app/data/words.json';
-
-interface Word {
-  word: string;
-  article: string;
-  translation?: string;
-}
-
-interface Score {
-  correct: number;
-  total: number;
-}
-
-type SwipeDirection = 'left' | 'right' | null;
-type Feedback = 'correct' | 'incorrect' | null;
+import wordsData from "@/app/data/nouns.json";
+import Button from "@/components/button/Button";
+import Menu from "@/components/menu/Menu";
+import ProgressBar from "@/components/progress-bar/ProgressBar";
+import { IScore, IWord, TFeedback, TSwipeDirection } from "@/interfaces";
+import useOutsideClick from "@/utils/useOutsideClick";
+import EndView from "@/views/end-view/EndView";
+import GameView from "@/views/game-view/GameView";
+import { useEffect, useState } from "react";
+import { HiMenu } from "react-icons/hi";
+import "./globals.css";
 
 function App() {
-  const [words, setWords] = useState<Word[]>([]);
+  const [words, setWords] = useState<IWord[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [score, setScore] = useState<Score>({ correct: 0, total: 0 });
-  const [swipeDirection, setSwipeDirection] = useState<SwipeDirection>(null);
+  const [score, setScore] = useState<IScore>({ correct: 0, total: 0 });
+  const [swipeDirection, setSwipeDirection] = useState<TSwipeDirection>(null);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [dragOffset, setDragOffset] = useState<number>(0);
   const [startX, setStartX] = useState<number>(0);
-  const [feedback, setFeedback] = useState<Feedback>(null);
+  const [feedback, setFeedback] = useState<TFeedback>(null);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([
+    "all",
+  ]);
+  const [showMenu, setShowMenu] = useState<boolean>(false);
+  const [availableCategories, setAvailableCategories] = useState<string[]>([]);
+
+  const menuRef = useOutsideClick(() => {
+    if (showMenu) {
+      setShowMenu(false);
+    }
+  });
 
   useEffect(() => {
+    // Extract unique categories from data
+    const categories = Array.from(new Set(wordsData.map((w) => w.category)));
+    setAvailableCategories(categories.sort());
     shuffleWords();
   }, []);
 
   const shuffleWords = () => {
-    const shuffled = [...wordsData].sort(() => Math.random() - 0.5);
+    // Filter words based on selected categories
+    let filteredWords = wordsData;
+    if (!selectedCategories.includes("all")) {
+      filteredWords = wordsData.filter((w) =>
+        selectedCategories.includes(w.category)
+      );
+    }
+
+    const shuffled = [...filteredWords].sort(() => Math.random() - 0.5);
     setWords(shuffled);
     setCurrentIndex(0);
     setScore({ correct: 0, total: 0 });
@@ -44,6 +59,27 @@ function App() {
     setSwipeDirection(null);
     setFeedback(null);
     setIsFlipped(false);
+  };
+
+  const toggleCategory = (category: string) => {
+    if (category === "all") {
+      setSelectedCategories(["all"]);
+    } else {
+      setSelectedCategories((prev) => {
+        const newCategories = prev.filter((c) => c !== "all");
+        if (newCategories.includes(category)) {
+          const updated = newCategories.filter((c) => c !== category);
+          return updated.length === 0 ? ["all"] : updated;
+        } else {
+          return [...newCategories, category];
+        }
+      });
+    }
+  };
+
+  const applyCategories = () => {
+    shuffleWords();
+    setShowMenu(false);
   };
 
   const handleDragStart = (clientX: number): void => {
@@ -54,14 +90,14 @@ function App() {
 
   const handleDragMove = (clientX: number): void => {
     if (!isDragging) return;
-    
+
     const diff = clientX - startX;
     setDragOffset(diff);
 
     if (diff < -50) {
-      setSwipeDirection('left');
+      setSwipeDirection("left");
     } else if (diff > 50) {
-      setSwipeDirection('right');
+      setSwipeDirection("right");
     } else {
       setSwipeDirection(null);
     }
@@ -72,10 +108,10 @@ function App() {
     setIsDragging(false);
 
     const diff = Math.abs(dragOffset);
-    
+
     // If barely moved, treat as a click/tap to flip
     if (diff < 10) {
-      setIsFlipped(prev => !prev);
+      setIsFlipped((prev) => !prev);
       setDragOffset(0);
       setSwipeDirection(null);
       return;
@@ -83,7 +119,7 @@ function App() {
 
     // Otherwise handle as swipe
     if (diff > 100) {
-      const direction = dragOffset < 0 ? 'left' : 'right';
+      const direction = dragOffset < 0 ? "left" : "right";
       handleSwipe(direction);
     } else {
       setDragOffset(0);
@@ -91,27 +127,29 @@ function App() {
     }
   };
 
-  const handleSwipe = (direction: 'left' | 'right'): void => {
+  const handleSwipe = (direction: "left" | "right"): void => {
     if (currentIndex >= words.length || isAnimating) return;
 
     setIsAnimating(true);
     const currentWord = words[currentIndex];
-    const isMasculine = currentWord.article === 'el' || currentWord.article === 'los';
-    const isFeminine = currentWord.article === 'la' || currentWord.article === 'las';
-    
-    const isCorrect = 
-      (direction === 'left' && isMasculine) || 
-      (direction === 'right' && isFeminine);
+    const isMasculine =
+      currentWord.article === "el" || currentWord.article === "los";
+    const isFeminine =
+      currentWord.article === "la" || currentWord.article === "las";
 
-    setScore(prev => ({
+    const isCorrect =
+      (direction === "left" && isMasculine) ||
+      (direction === "right" && isFeminine);
+
+    setScore((prev) => ({
       correct: prev.correct + (isCorrect ? 1 : 0),
-      total: prev.total + 1
+      total: prev.total + 1,
     }));
 
-    setFeedback(isCorrect ? 'correct' : 'incorrect');
+    setFeedback(isCorrect ? "correct" : "incorrect");
 
     setTimeout(() => {
-      setCurrentIndex(prev => prev + 1);
+      setCurrentIndex((prev) => prev + 1);
       setDragOffset(0);
       setSwipeDirection(null);
       setFeedback(null);
@@ -121,121 +159,117 @@ function App() {
   };
 
   const handleKeyPress = (e: KeyboardEvent): void => {
-    if (e.key === 'ArrowLeft') {
+    if (e.key === "ArrowLeft") {
       setDragOffset(-500);
-      handleSwipe('left');
-    } else if (e.key === 'ArrowRight') {
+      handleSwipe("left");
+    } else if (e.key === "ArrowRight") {
       setDragOffset(500);
-      handleSwipe('right');
+      handleSwipe("right");
     }
   };
 
   useEffect(() => {
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
+    window.addEventListener("keydown", handleKeyPress);
+    return () => window.removeEventListener("keydown", handleKeyPress);
   }, [currentIndex, words, isAnimating]);
 
   const isGameOver = currentIndex >= words.length && words.length > 0;
   const currentWord = words[currentIndex];
-  const percentage = score.total > 0 ? Math.round((score.correct / score.total) * 100) : 0;
 
   return (
     <div className="app">
       <div className="container">
         <header className="header">
-          <h1>Spanish Articles</h1>
-          <div className="score">
-            <span className="score-label">Score:</span>
-            <span className="score-value">{score.correct} / {score.total}</span>
+          <div className="header-top">
+            <h1>Spanish Articles</h1>
+            <button
+              className="menu-button"
+              onClick={() => setShowMenu(!showMenu)}
+            >
+              <HiMenu />
+            </button>
+          </div>
+          <div className="header-info">
+            <div className="score">
+              <span className="score-label">Score:</span>
+              <span className="score-value">
+                {score.correct} / {score.total}
+              </span>
+            </div>
+            <div className="category-badge">
+              {selectedCategories.includes("all")
+                ? "All Categories"
+                : selectedCategories
+                    .map((c) => c.charAt(0).toUpperCase() + c.slice(1))
+                    .join(", ")}
+            </div>
           </div>
         </header>
 
+        <Menu
+          isOpen={showMenu}
+          onClose={() => setShowMenu(false)}
+          availableCategories={availableCategories}
+          selectedCategories={selectedCategories}
+          onToggleCategory={toggleCategory}
+          onApply={applyCategories}
+          totalWords={wordsData.length}
+          wordsData={wordsData}
+          menuRef={menuRef}
+        />
+
         {!isGameOver ? (
-          <>
-            <div className="instructions">
-              <div className="instruction-item masculine">
-                <span className="arrow">←</span>
-                <div>
-                  <strong>Masculine</strong>
-                  <span className="articles">el / los</span>
-                </div>
-              </div>
-              <div className="instruction-item feminine">
-                <span className="arrow">→</span>
-                <div>
-                  <strong>Feminine</strong>
-                  <span className="articles">la / las</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="card-container">
-              {currentWord && (
-                <div
-                  className={`card ${swipeDirection ? `swiping-${swipeDirection}` : ''} ${
-                    isAnimating ? 'animating' : ''
-                  } ${isFlipped ? 'flipped' : ''}`}
-                  style={{
-                    transform: `translateX(${dragOffset}px) rotate(${dragOffset / 20}deg)`,
-                  }}
-                  onMouseDown={(e) => handleDragStart(e.clientX)}
-                  onMouseMove={(e) => handleDragMove(e.clientX)}
-                  onMouseUp={handleDragEnd}
-                  onMouseLeave={handleDragEnd}
-                  onTouchStart={(e) => {
-                    e.preventDefault();
-                    handleDragStart(e.touches[0].clientX);
-                  }}
-                  onTouchMove={(e) => {
-                    e.preventDefault();
-                    handleDragMove(e.touches[0].clientX);
-                  }}
-                  onTouchEnd={(e) => {
-                    e.preventDefault();
-                    handleDragEnd();
-                  }}
-                >
-                  <div className="card-inner">
-                    <div className="card-front">
-                      <div className="card-content">
-                        <h2 className="word">{currentWord.word}</h2>
-                        {swipeDirection && (
-                          <span className="hint">
-                            {swipeDirection === 'left' ? 'MASCULINE' : 'FEMININE'}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="card-back">
-                      <div className="card-content">
-                        <h2 className="word">{currentWord.translation}</h2>
-                        <p className="translation-label">Translation</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {feedback && (
-              <div className={`feedback ${feedback}`}>
-                {feedback === 'correct' ? '✓' : '✗'}
-              </div>
-            )}
-          </>
+          currentWord && (
+            <GameView
+              currentWord={currentWord}
+              swipeDirection={swipeDirection}
+              isFlipped={isFlipped}
+              dragOffset={dragOffset}
+              isAnimating={isAnimating}
+              onDragStart={handleDragStart}
+              onDragMove={handleDragMove}
+              onDragEnd={handleDragEnd}
+            />
+          )
         ) : (
-          <div className="game-over">
-            <h2>Game Complete!</h2>
-            <div className="final-score">
-              <div className="score-number">{score.correct} / {score.total}</div>
-              <div className="percentage">{percentage}%</div>
-            </div>
+          <EndView
+            correct={score.correct}
+            total={score.total}
+            onPlayAgain={shuffleWords}
+          />
+        )}
+
+        {!isGameOver && (
+          <div
+            style={{
+              textAlign: "center",
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
+              alignItems: "center",
+            }}
+          >
+            <ProgressBar
+              current={currentIndex + 1}
+              total={words.length}
+              variant="inline"
+            />
+            <Button
+              onClick={shuffleWords}
+              variant="primary"
+              color="green"
+              size="lg"
+            >
+              Reset Game
+            </Button>
           </div>
         )}
 
-        <button className="reset-button" onClick={shuffleWords}>
-          {isGameOver ? 'Play Again' : 'Reset Game'}
-        </button>
+        {feedback && (
+          <div className={`feedback ${feedback}`}>
+            {feedback === "correct" ? "✓" : "✗"}
+          </div>
+        )}
       </div>
     </div>
   );
